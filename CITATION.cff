@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this thesis, code, or typesetting pipeline, please cite the thesis as below."
+type: thesis
+title: "Geovisualizing Collective Perception: Integrating Opportunistic Data into the Planning Information Cycle"
+authors:
+  - family-names: "Dunkel"
+    given-names: "Alexander"
+    orcid: "https://orcid.org/0000-0003-1157-7967"
+    affiliation: "Leibniz Institute of Ecological Urban and Regional Development (IOER) & Technische Universität Dresden"
+thesis-type: "Habilitation thesis (Habilitationsschrift)"
+institution:
+  name: "Technische Universität Dresden, Faculty of Environmental Sciences"
+date-released: 2026-12-14
+license: CC-BY-4.0
+url: "https://gitlab.hrz.tu-chemnitz.de/s7398234--tu-dresden.de/habilitation-thesis"
+repository-code: "https://github.com/Sieboldianus/habilitation-thesis"
+keywords:
+  - geovisual analytics
+  - landscape perception
+  - opportunistic data
+  - geosocial media
+  - spatial planning
+  - privacy-by-design
+  - typst

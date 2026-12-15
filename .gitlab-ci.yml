@@ -1,0 +1,36 @@
+stages:
+  - build
+  - validate
+
+variables:
+  TYPST_IMAGE: "gcr.hrz.tu-chemnitz.de/ioer/fdz/tools/typesetting-pdf-typst:1.0.0"
+  PDF_OUTPUT: "Dunkel_2026_Geovisualizing_Collective_Perception.pdf"
+
+build:
+  stage: build
+  image: "$TYPST_IMAGE"
+  script:
+    - BUILD_DATE=$(date +"%B %d, %Y")
+    - typst compile
+        --pdf-standard 1.7,a-2b,ua-1
+        --input commit="${CI_COMMIT_SHORT_SHA}"
+        --input build_date="${BUILD_DATE}"
+        main.typ "${PDF_OUTPUT}"
+    - pdfinfo "${PDF_OUTPUT}"
+  artifacts:
+    name: "habil-pdf-${CI_COMMIT_SHORT_SHA}"
+    paths:
+      - "${PDF_OUTPUT}"
+    expire_in: 4 weeks
+
+validate_standards:
+  stage: validate
+  image: "$TYPST_IMAGE"
+  needs:
+    - job: build
+      artifacts: true
+  script:
+    - echo "Checking PDF/A-2b archival compliance..."
+    - verapdf --flavour 2b "${PDF_OUTPUT}"
+    - echo "Checking PDF/UA-1 accessibility compliance..."
+    - verapdf --flavour ua1 "${PDF_OUTPUT}"
