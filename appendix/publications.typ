@@ -1,7 +1,7 @@
 // appendix/publications.typ
 #import "../template.typ": paper-placeholder
 
-= Appendix: Original Publications <sec-appendix>
+#heading(level: 1, numbering: none)[Appendix: Original Publications] <sec-appendix>
 
 This cumulative habilitation is based on the following seven peer-reviewed publications. To comply with publisher copyright regulations and preserve PDF/UA-1 accessibility standards, each original article is represented below by a structured bibliographic placeholder with an active DOI link to the publisher's version of record and links to accompanying open data and code repositories.
 

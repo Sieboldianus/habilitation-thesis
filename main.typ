@@ -17,7 +17,7 @@
   defense-date: "15 October 2026",
   publication-date: build-date,
   urn: "urn:nbn:de:bsz:14-qucosa2-XXXXXX (to be assigned by SLUB Qucosa)",
-  repo-gitlab: "https://gitlab.hrz.tu-chemnitz.de/s7398234--tu-dresden.de/habilitation-thesis", // ggf. anpassen
+  repo-gitlab: "https://gitlab.hrz.tu-chemnitz.de/ioer/FB-T/2026-12-14_habil_veroeffentlichung_ad", // ggf. anpassen
   repo-github: "https://github.com/Sieboldianus/habilitation-thesis", // ggf. anpassen
   commit-sha: commit-sha,
   logo: image(
@@ -27,6 +27,7 @@
   ),
   dedication: [In memory of Hanne-L. Schmidt],
   abstract: include "chapters/abstract.typ",
+  summary-de: include "chapters/summary_de.typ",
   print-mode: false,
 )
 

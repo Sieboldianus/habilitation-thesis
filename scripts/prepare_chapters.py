@@ -178,7 +178,7 @@ for fname, title, nxt in chapters:
         body = re.sub(
             r'#box\(image\("media/image3\.png"[^)]+\)\)\s+\*Figure 2\.\*[^\n]+',
             '''#figure(
-  image("../assets/fig2_sets.svg", width: 92%, alt: "Diagram of the Social-Ecological-Technological Systems (SETS) model shown temporally as interacting gears on the left and spatially as three stacked layers (Technological, Social, Ecological) producing observed data on the right."),
+  image("../assets/fig2_sets.pdf", width: 92%, alt: "Diagram of the Social-Ecological-Technological Systems (SETS) model shown temporally as interacting gears on the left and spatially as three stacked layers (Technological, Social, Ecological) producing observed data on the right."),
   caption: [The SETS model as an analytical lens. This framework disentangles the coupled influences of social (human), ecological (environmental), and technological (platform) systems on opportunistic data. It serves as the critical filter for interpreting digital traces across time and space, distinguishing genuine social signals from technological artifacts. (Source: Author, adapted from @dunkel2024change).],
 ) <fig-sets>''',
             body,
@@ -196,7 +196,7 @@ for fname, title, nxt in chapters:
         body = re.sub(
             r'#box\(image\("media/image5\.png"[^)]+\)\)\*Figure 4\.\*[^\n]+',
             '''#figure(
-  image("../assets/fig4_pipeline.svg", width: 100%, alt: "Architecture diagram of the Responsible Geosocial Data Pipeline from signals of collective perception through sourcing, harmonization, cryptographic pseudonymization, HyperLogLog abstraction, and FAIR dissemination to societal reflection."),
+  image("../assets/fig4_pipeline.pdf", width: 100%, alt: "Architecture diagram of the Responsible Geosocial Data Pipeline from signals of collective perception through sourcing, harmonization, cryptographic pseudonymization, HyperLogLog abstraction, and FAIR dissemination to societal reflection."),
   caption: [The Responsible Geosocial Data Pipeline. The diagram illustrates the project's core framework, from responsible data acquisition and privacy-preserving processing to FAIR-compliant dissemination, all driven by a continuous governance cycle that incorporates changes of geosocial data sources, and responds to scientific and societal inquiry.],
 ) <fig-pipeline>''',
             body,

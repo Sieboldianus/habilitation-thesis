@@ -10,7 +10,7 @@ build:
   stage: build
   image: "$TYPST_IMAGE"
   script:
-    - BUILD_DATE=$(date +"%B %d, %Y")
+    - BUILD_DATE=$(date +"%d %B %Y")
     - typst compile
         --pdf-standard 1.7,a-2b,ua-1
         --input commit="${CI_COMMIT_SHORT_SHA}"

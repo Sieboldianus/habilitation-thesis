@@ -4,6 +4,7 @@
 #let font-sans = ("Source Sans 3", "Libertinus Sans")
 #let color-link = rgb("#1e549f")
 #let color-muted = luma(100)
+#let bare(key) = [#cite(key, form: "author") #cite(key, form: "year")]
 
 #let habil-thesis(
   title: [],
@@ -23,6 +24,7 @@
   logo: none,
   dedication: none,
   abstract: none,
+  summary-de: none,
   print-mode: false,
   body,
 ) = {
@@ -43,34 +45,28 @@
     ),
   )
 
-  // State to track frontmatter vs. main body for running headers/footers
   let in-body = state("in-body", false)
-  let in-abstract = state("in-abstract", false)
 
   set page(
     paper: "a4",
     margin: if print-mode {
-      (inside: 2.8cm, outside: 2.2cm, top: 2.6cm, bottom: 2.6cm)
+      (inside: 3.5cm, outside: 3.0cm, top: 2.8cm, bottom: 2.8cm)
     } else {
-      (x: 2.5cm, top: 2.6cm, bottom: 2.5cm)
+      (x: 3.3cm, top: 2.8cm, bottom: 2.7cm)
     },
     header: context {
-      if in-abstract.get() {
-        set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
-        [Habilitation Thesis]
-      } else if in-body.get() {
+      if in-body.get() {
         let pg = counter(page).get().first()
         set text(font: font-serif, size: 9pt, fill: color-muted)
         if calc.even(pg) {
           [#pg #h(1fr) #author]
         } else {
-          // Find current level-1 heading on or before this page
           let headings-before = query(selector(heading.where(level: 1)).before(here()))
-          let headings-on-page = query(selector(heading.where(level: 1)).after(here())).filter(
-            h => h.location().page() == pg
+          let headings-top = query(selector(heading.where(level: 1)).after(here())).filter(
+            h => h.location().page() == pg and h.location().position().y < 5cm
           )
-          let current = if headings-on-page.len() > 0 {
-            headings-on-page.first()
+          let current = if headings-top.len() > 0 {
+            headings-top.first()
           } else if headings-before.len() > 0 {
             headings-before.last()
           } else {
@@ -83,89 +79,64 @@
             } else {
               current.body
             }
-          } else {
-            []
-          }
+          } else { [] }
           [#h-label #h(1fr) #pg]
         }
       }
     },
-    footer: context {
-      if in-abstract.get() {
-        set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
-        [TU Dresden, Faculty of Environmental Sciences, Institute of Cartography, 2025 #h(1fr) #author]
-      }
-    },
   )
 
-  // Base typography (body)
-  set text(
-    font: font-serif,
-    size: 11pt,
-    lang: "en",
-    fill: black,
-  )
+  set text(font: font-serif, size: 11.5pt, lang: "en", fill: black)
   set par(
     justify: true,
-    leading: 0.62em,
-    spacing: 0.65em,
+    leading: 0.72em,
+    spacing: 0.75em,
     first-line-indent: (amount: 0.55cm, all: false),
   )
 
-  // Headings (Sans-serif matching Word Segoe UI -> Source Sans 3)
-  set heading(numbering: "1.1")
-  show heading: set text(font: font-sans, fill: black)
+  // Mehr Luft um Überschriften, Listen & Abbildungen
   show heading.where(level: 1): it => {
-    v(1.2em, weak: true)
-    block(sticky: true, below: 0.75em)[
-      #set text(size: 13pt, weight: "bold")
-      #if it.numbering != none [
-        #counter(heading).display(it.numbering)#h(0.5em)
-      ]
+    v(1.6em, weak: true)
+    block(sticky: true, below: 0.9em)[
+      #set text(size: 13.5pt, weight: "bold")
+      #if it.numbering != none [#counter(heading).display(it.numbering)#h(0.5em)]
       #it.body
     ]
   }
   show heading.where(level: 2): it => {
-    v(1.0em, weak: true)
-    block(sticky: true, below: 0.55em)[
-      #set text(size: 11pt, weight: "semibold")
-      #if it.numbering != none [
-        #counter(heading).display(it.numbering)#h(0.5em)
-      ]
+    v(1.3em, weak: true)
+    block(sticky: true, below: 0.65em)[
+      #set text(size: 11.5pt, weight: "semibold")
+      #if it.numbering != none [#counter(heading).display(it.numbering)#h(0.5em)]
       #it.body
     ]
   }
 
-  // Links (subtle dark blue, accessible contrast)
-  show link: it => {
-    if type(it.dest) == str {
-      text(fill: color-link)[#it]
-    } else {
-      it
-    }
+  show figure: it => {
+    v(1.1em, weak: true)
+    it
+    v(1.2em, weak: true)
   }
-
-  // Figures & Captions
-  set figure(gap: 0.8em)
   show figure.caption: it => {
     set align(left)
-    set par(justify: true, first-line-indent: 0pt, leading: 0.55em)
-    set text(font: font-sans, size: 9pt)
+    set par(justify: true, first-line-indent: 0pt, leading: 0.58em)
+    set text(font: font-sans, size: 8.8pt, fill: luma(45))
     strong[#it.supplement #context it.counter.display(it.numbering).]
     [ ]
     it.body
   }
 
-  // Footnotes
-  set footnote.entry(
-    separator: line(length: 30%, stroke: 0.4pt + color-muted),
-    gap: 0.4em,
-  )
-  show footnote.entry: set text(size: 8.5pt)
+  show list: it => { v(0.45em, weak: true); it; v(0.45em, weak: true) }
+  show enum: it => { v(0.45em, weak: true); it; v(0.45em, weak: true) }
 
-  // Lists
-  set list(indent: 0.5cm, body-indent: 0.4cm, spacing: 0.45em)
-  set enum(indent: 0.5cm, body-indent: 0.4cm, spacing: 0.45em)
+  // Sauberer Abstand zwischen Fußnotenziffer und URL/Text
+  show footnote.entry: it => {
+    let loc = it.note.location()
+    let num = numbering("1", ..counter(footnote).at(loc))
+    set text(size: 8.5pt)
+    set par(first-line-indent: 0pt, hanging-indent: 0.9em, leading: 0.55em)
+    [#super(num)#h(0.35em)#it.note.body]
+  }
 
   // =========================================================================
   // 1. TITLE PAGE
@@ -220,7 +191,7 @@
     #set text(font: font-sans, size: 9pt, fill: luma(40))
     #v(1fr)
     #strong[Geovisualizing Collective Perception: Integrating Opportunistic Data into the Planning Information Cycle] \
-    Cumulative Habilitation Thesis (#emph[Habilitationsschrift]), #faculty, #university.
+    Cumulative Habilitation Thesis (#emph[Habilitationsschrift]), Fakultät Umweltwissenschaften, Technische Universität Dresden.
 
     #v(0.8em)
     #grid(
@@ -229,17 +200,22 @@
       [Submitted:], [#submission-date],
       [Defended:], [#defense-date],
       [Published online:], [#publication-date],
-      [Archive URN:], [#urn],
+      [Archive (Qucosa):], [#urn],
       [Author ORCID:], [#link("https://orcid.org/0000-0003-1157-7967")[0000-0003-1157-7967]],
       [Source (GitLab):], [#link(repo-gitlab)[#repo-gitlab]],
       [Mirror (GitHub):], [#link(repo-github)[#repo-github]],
-      ..if commit-sha != "" { ([Build Revision:], [Commit `#commit-sha`]) } else { () },
+      ..if commit-sha != "" { ([Build Revision:], [Commit #raw(commit-sha)]) } else { () },
     )
 
     #v(1em)
-    #strong[License & Copyright Notice] \
-    © 2026 #author. Except for Figure 3 (© Eugen Ulmer KG, reproduced with permission; see caption for source link) and the external publisher articles referenced in the Appendix (accessible via their respective DOIs), this work is licensed under a #link("https://creativecommons.org/licenses/by/4.0/")[Creative Commons Attribution 4.0 International License (CC BY 4.0)]. \
-    The Typst typesetting pipeline and build scripts are available separately under the MIT License in the source repository.
+    #strong[License] \
+    This work is licensed under a #link("https://creativecommons.org/licenses/by/4.0/")[Creative Commons Attribution 4.0 International License (CC BY 4.0)] by #author (2026).
+
+    #v(0.4em)
+    #emph[Exceptions:] Figure 3 is reproduced with permission from Eugen Ulmer KG (© Eugen Ulmer KG; see figure caption for full source and publisher link). The original peer-reviewed articles referenced in the Appendix remain subject to their respective publishers' copyrights and are accessible via their DOIs.
+
+    #v(0.4em)
+    The Typst typesetting templates, scripts, and CI/CD pipeline in the source repository are licensed separately under the MIT License.
   ]
 
   // =========================================================================
@@ -259,13 +235,39 @@
   // =========================================================================
   if abstract != none {
     if print-mode { pagebreak(to: "odd") }
-    in-abstract.update(true)
-    page[
+    page(
+      header: {
+        set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
+        [Habilitation Thesis]
+      },
+      footer: {
+        set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
+        [TU Dresden, Faculty of Environmental Sciences, Institute of Cartography, 2025 #h(1fr) #author]
+      },
+    )[
       #set par(first-line-indent: (amount: 0.55cm, all: false))
       #heading(level: 1, numbering: none, outlined: false)[Abstract]
       #abstract
     ]
-    in-abstract.update(false)
+  }
+
+  if summary-de != none {
+    if print-mode { pagebreak(to: "odd") }
+    page(
+      header: {
+        set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
+        [Zusammenfassung der Habilitationsschrift #h(1fr) #author]
+      },
+      footer: {
+        set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
+        [TU Dresden, Fakultät Umweltwissenschaften, Institut für Kartographie, 2025]
+      },
+    )[
+      #set text(lang: "de")
+      #set par(first-line-indent: (amount: 0.55cm, all: false))
+      #heading(level: 1, numbering: none, outlined: true)[Zusammenfassung (Deutsch)]
+      #summary-de
+    ]
   }
 
   // =========================================================================
@@ -320,7 +322,7 @@
       columns: (125pt, 1fr),
       row-gutter: 6pt,
       [#strong[Publication Venue:]], [#venue],
-      [#strong[Publisher DOI:]], [#link("https://doi.org/" + doi)[https://doi.org/#doi]],
+      [#strong[Publisher DOI:]], [#link("https://doi.org/" + doi)[#("https://doi.org/" + doi)]],
       [#strong[Version / Access:]], [#version],
       [#strong[Copyright / License:]], [#license],
       ..if data-links.len() > 0 {

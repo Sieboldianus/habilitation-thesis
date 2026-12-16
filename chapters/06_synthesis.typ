@@ -24,10 +24,20 @@ The next step for geovisual analytics is to move beyond the _piggyback_ nature o
 
 Technology is fundamentally ambivalent. Algorithms like HyperLogLog @flajolet2007 or LLMs/LDMs are, in their original definition, neutral tools. However, their implementation and use are not neutral. Currently, these technologies are used by global operating platforms to maximize engagement and monitor behavior for advertising revenue, often at the expense of privacy and social cohesion. From a geovisual analytics perspective, it is not possible to undo this reality or force corporations to change incentives. The leverage that exists for geovisual analytics is to propose viable alternatives. If society is to have a choice in how its digital traces are used, we can build systems that harness these same powerful technologies, such as probabilistic counting, semantic translation or gamification, but direct them towards public benefit. This leads to the concept of the Responsible Geosocial Data Pipeline. This infrastructure combines technical components and a governance ecosystem designed to institutionalize the privacy and quality standards developed in this thesis. Figure 4 illustrates the architecture of such a potential system.
 
-#figure(
-  image("../assets/fig4_pipeline.svg", width: 100%, alt: "Architecture diagram of the Responsible Geosocial Data Pipeline from signals of collective perception through sourcing, harmonization, cryptographic pseudonymization, HyperLogLog abstraction, and FAIR dissemination to societal reflection."),
-  caption: [The Responsible Geosocial Data Pipeline. The diagram illustrates the project's core framework, from responsible data acquisition and privacy-preserving processing to FAIR-compliant dissemination, all driven by a continuous governance cycle that incorporates changes of geosocial data sources, and responds to scientific and societal inquiry.],
-) <fig-pipeline>
+#page(flipped: true, margin: (x: 2.2cm, y: 1.8cm))[
+  #v(1fr)
+  #figure(
+    image(
+      "../assets/fig4_pipeline.pdf",
+      width: 100%,
+      height: 82%,
+      fit: "contain",
+      alt: "Architecture diagram of the Responsible Geosocial Data Pipeline from signals of collective perception through sourcing, harmonization, cryptographic pseudonymization, HyperLogLog abstraction, and FAIR dissemination to societal reflection.",
+    ),
+    caption: [The Responsible Geosocial Data Pipeline. The diagram illustrates the project's core framework, from responsible data acquisition and privacy-preserving processing to FAIR-compliant dissemination, all driven by a continuous governance cycle that incorporates changes of geosocial data sources, and responds to scientific and societal inquiry.],
+  ) <fig-pipeline>
+  #v(1fr)
+]
 
 Such a geosocial information system aims to transform the current landscape of extractive data collection gradually into a managed component of democratic systems and smart cities. The concept offers a blueprint for how technology can serve the planning information cycle. Implementing such a proposed infrastructure requires a hybrid strategy that sequentially transforms the present reality towards a future, sustainable vision.
 
@@ -47,7 +57,7 @@ Trust in this system relies on rigorous governance. The architecture resolves th
 
 - The scientific community receives privacy-preserved data sketches (2) that allow for the replication of findings and governance control, ensuring scientific soundness.
 
-By establishing such a permanent infrastructure, we can move geosocial data analytics from a piggy-back discipline to a provider of reliable, long-term socio-spatial indicators. Importantly, this is not simply a matter of abstract academic interest. As we grapple with the challenge of measuring progress towards the UN Sustainable Development Goals (SDGs)#footnote[http://un.org/sustainabledevelopment], the necessity of capturing diverse ways of perceiving and valuing the world is critical @dunkel2023a. An equitable society must consider how its environment is collectively valued, by whom, and when. Planners urgently require information about the spatial distribution and relative importance of these collective values to manage scarce resources effectively, whether by identifying regions under pressure, designating protected areas, or channeling visitor flows. The proposed infrastructure provides the operational umbrella to generate these insights continuously and helps transforming sporadic observations into a resilient instrument for sustainable development.
+By establishing such a permanent infrastructure, we can move geosocial data analytics from a piggy-back discipline to a provider of reliable, long-term socio-spatial indicators. Importantly, this is not simply a matter of abstract academic interest. As we grapple with the challenge of measuring progress towards the UN Sustainable Development Goals (SDGs)#footnote[https://un.org/sustainabledevelopment], the necessity of capturing diverse ways of perceiving and valuing the world is critical @dunkel2023a. An equitable society must consider how its environment is collectively valued, by whom, and when. Planners urgently require information about the spatial distribution and relative importance of these collective values to manage scarce resources effectively, whether by identifying regions under pressure, designating protected areas, or channeling visitor flows. The proposed infrastructure provides the operational umbrella to generate these insights continuously and helps transforming sporadic observations into a resilient instrument for sustainable development.
 
 == Future research areas: Social cohesion and transformative capacity
 
