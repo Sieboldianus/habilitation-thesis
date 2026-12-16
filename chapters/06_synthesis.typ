@@ -28,7 +28,7 @@ Technology is fundamentally ambivalent. Algorithms like HyperLogLog @flajolet200
   #v(1fr)
   #figure(
     image(
-      "../assets/fig4_pipeline.pdf",
+      "../assets/fig4_pipeline.svg",
       width: 100%,
       height: 82%,
       fit: "contain",
