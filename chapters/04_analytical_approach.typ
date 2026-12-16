@@ -1,3 +1,5 @@
+#import "../template.typ": bare
+
 = Analytical approach: Disentangling drivers of change
 
 With the privacy-preserving, cross-network engine established in Chapter 3, it was possible to aggregate data at a global scale. Yet, scale introduces complexity. A spike in data might represent a genuine social reaction, but it could equally be the result of a change in platform algorithms, a demographic shift in the user base, or an ephemeral environmental event. To make this data actionable for planning, I needed an analytical filter to disentangle these drivers. This chapter introduces the Social-Ecological-Technological Systems (SETS) model as the necessary lens for distinguishing technological artifacts from genuine social and ecological signals.

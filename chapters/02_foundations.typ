@@ -1,3 +1,5 @@
+#import "../template.typ": bare
+
 = Conceptual foundations: Perception and reaction
 
 The first stage of the planning information cycle is sourcing data that reflects public perception. However, before we can interpret these digital signals, we must understand the fundamental nature of the signal itself. Is a social media post a passive record of a location, or an active construction of meaning? This chapter establishes the theoretical groundwork for the thesis. It links the environmental psychology of landscape perception (Section 2.1) to the digital manifestation of subjective values (Section 2.2) and dynamic reactions (Section 2.3). This theoretical grounding is necessary to interpret the 'People Pole' of the landscape.
