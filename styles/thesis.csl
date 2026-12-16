@@ -3,7 +3,7 @@
   <info>
     <title>Minimal Author-Date (Habilitation)</title>
     <id>http://www.zotero.org/styles/minimal-author-date-habil</id>
-    <updated>2026-12-15T00:00:00+00:00</updated>
+    <updated>2026-12-16T00:00:00+00:00</updated>
   </info>
 
   <macro name="author-short">
@@ -69,25 +69,23 @@
         <text macro="author"/>
         <text macro="year" prefix="(" suffix=")."/>
         <choose>
-          <if type="book thesis dataset software" match="any">
+          <if type="book thesis dataset software manuscript" match="any">
             <text variable="title" font-style="italic" suffix="."/>
             <choose>
               <if type="thesis"><text value="[Doctoral dissertation]."/></if>
               <else-if type="dataset"><text value="[Data set]."/></else-if>
+              <else-if type="software"><text value="[Software]."/></else-if>
             </choose>
             <text variable="publisher" suffix="."/>
+            <text variable="note" suffix="."/>
           </if>
           <else-if type="chapter paper-conference" match="any">
             <text variable="title" suffix="."/>
-            <group delimiter=", " suffix=".">
-              <group delimiter=" ">
-                <text value="In"/>
-                <text macro="editor"/>
-              </group>
-              <group delimiter=" ">
-                <text variable="container-title" font-style="italic"/>
-                <text variable="page" prefix="(pp. " suffix=")"/>
-              </group>
+            <group delimiter=" " suffix=".">
+              <text value="In"/>
+              <text macro="editor" suffix=","/>
+              <text variable="container-title" font-style="italic"/>
+              <text variable="page" prefix="(pp. " suffix=")"/>
             </group>
             <text variable="publisher" suffix="."/>
           </else-if>

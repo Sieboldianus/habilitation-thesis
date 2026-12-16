@@ -42,7 +42,7 @@
 #bibliography(
   "references.bib",
   title: [References],
-  style: "apa",
+  style: "styles/thesis.csl",
 )
 
 #pagebreak()

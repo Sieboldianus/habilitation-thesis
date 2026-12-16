@@ -8,7 +8,7 @@ Diese kumulative Habilitationsschrift adressiert diese Herausforderungen. Ich en
 
 == 2. Ansatz: Der Planungsinformationskreislauf
 
-Um opportunistische geosoziale Daten operativ nutzbar zu machen, nutze ich in der Arbeit das Konzept des Planungsinformationskreislaufs (Planning Information Cycle, siehe @fig-cycle). Dieses Modell erweitert den traditionellen linearen Analyseprozess um eine Schleife, welche die Brücke zwischen Gesellschaft und Entscheidungsträgern schließt. Während in der klassischen geovisuellen Analyse oft der Fokus auf Interaktion zwischen dem Analysten und den Daten liegt, betont der Kreislauf den breiteren gesellschaftlichen Kontext von visuell und textbasiert kommunizierten Informationen. Dies umfasst:
+Um opportunistische geosoziale Daten operativ nutzbar zu machen, nutze ich in der Arbeit das Konzept des Planungsinformationskreislaufs (Planning Information Cycle, siehe @fig-cycle[Abbildung]). Dieses Modell erweitert den traditionellen linearen Analyseprozess um eine Schleife, welche die Brücke zwischen Gesellschaft und Entscheidungsträgern schließt. Während in der klassischen geovisuellen Analyse oft der Fokus auf Interaktion zwischen dem Analysten und den Daten liegt, betont der Kreislauf den breiteren gesellschaftlichen Kontext von visuell und textbasiert kommunizierten Informationen. Dies umfasst:
 
 + Datenerfassung (Sourcing): Die Gewinnung von Signalen aus und mit der Öffentlichkeit (z. B. Social Media).
 
@@ -18,7 +18,7 @@ Um opportunistische geosoziale Daten operativ nutzbar zu machen, nutze ich in de
 
 + Kommunikation: Das Rückspielen der Erkenntnisse an die Öffentlichkeit, um gesellschaftliche Reflexion und Teilhabe zu fördern.
 
-Die Analyse von online gesammelten geosozialen Daten ist komplex, da die dem Analysten oder der Analystin letztlich vorliegenden, nutzergenerierten digitalen Signale keine direkte Abbildung persönlicher Werte darstellen (siehe @fig-sets). Die Daten werden durch verschiedene Filter und Überlagerungen beeinflusst, mediiert und (teilweise) verzerrt (Algorithmen, Plattform-Trigger). Um diese Komplexität bei der Analyse zu bewältigen, nutze ich das Social-Ecological-Technological-Systems-Modell (SETS-Modell) als analytisches Werkzeug. Das SETS-Modell erlaubt es, die beobachteten Daten in drei verbundene Dimensionen (bzw. _Pole_) zu entflechten:
+Die Analyse von online gesammelten geosozialen Daten ist komplex, da die dem Analysten oder der Analystin letztlich vorliegenden, nutzergenerierten digitalen Signale keine direkte Abbildung persönlicher Werte darstellen (siehe @fig-sets[Abbildung]). Die Daten werden durch verschiedene Filter und Überlagerungen beeinflusst, mediiert und (teilweise) verzerrt (Algorithmen, Plattform-Trigger). Um diese Komplexität bei der Analyse zu bewältigen, nutze ich das Social-Ecological-Technological-Systems-Modell (SETS-Modell) als analytisches Werkzeug. Das SETS-Modell erlaubt es, die beobachteten Daten in drei verbundene Dimensionen (bzw. _Pole_) zu entflechten:
 
 - Das Ökologische (E): Die physische Umwelt als Stimulus.
 

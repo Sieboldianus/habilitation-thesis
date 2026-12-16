@@ -4,7 +4,7 @@
 #let font-sans = "Source Sans 3"
 #let color-link = rgb("#1e549f")
 #let color-muted = luma(100)
-#let bare(key) = [#cite(key, form: "author") #cite(key, form: "year")]
+#let bare(key) = [#box(cite(key, form: "author")) #box(cite(key, form: "year"))]
 
 #let habil-thesis(
   title: [],
@@ -214,7 +214,7 @@
 
     #v(0.8em)
     #grid(
-      columns: (110pt, 1fr),
+      columns: (92pt, 1fr),
       row-gutter: 4pt,
       [Submitted:], [#submission-date],
       [Defended:], [#defense-date],
@@ -250,62 +250,64 @@
   }
 
   // =========================================================================
-  // 4. ABSTRACT
-  // =========================================================================
-  if abstract != none {
+    // 4. TABLE OF CONTENTS (before Abstract & German Summary)
+    // =========================================================================
     if print-mode { pagebreak(to: "odd") }
-    page(
-      header: {
-        set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
-        [Habilitation Thesis]
-      },
-      footer: {
-        set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
-        [TU Dresden, Faculty of Environmental Sciences, Institute of Cartography, 2025 #h(1fr) #author]
-      },
-    )[
-      #set par(first-line-indent: (amount: 0.55cm, all: false))
-      #heading(level: 1, numbering: none, outlined: false)[Abstract]
-      #abstract
+    page(header: none, footer: none)[
+      #outline(
+        title: [Contents],
+        indent: auto,
+        depth: 2,
+      )
     ]
-  }
 
-  if summary-de != none {
+    // =========================================================================
+    // 5. ABSTRACT & GERMAN SUMMARY
+    // =========================================================================
+    if abstract != none {
+      if print-mode { pagebreak(to: "odd") }
+      page(
+        header: {
+          set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
+          [Habilitation Thesis]
+        },
+        footer: {
+          set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
+          [TU Dresden, Faculty of Environmental Sciences, Institute of Cartography, 2025 #h(1fr) #author]
+        },
+      )[
+        #set par(first-line-indent: (amount: 0.55cm, all: false))
+        #heading(level: 1, numbering: none, outlined: true)[Abstract]
+        #abstract
+      ]
+    }
+
+    if summary-de != none {
+      if print-mode { pagebreak(to: "odd") }
+      page(
+        header: {
+          set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
+          [Zusammenfassung der Habilitationsschrift #h(1fr) #author]
+        },
+        footer: {
+          set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
+          [TU Dresden, Fakultät Umweltwissenschaften, Institut für Kartographie, 2025]
+        },
+      )[
+        #set text(lang: "de")
+        #set par(first-line-indent: (amount: 0.55cm, all: false))
+        #heading(level: 1, numbering: none, outlined: true)[Zusammenfassung (Deutsch)]
+        #set heading(numbering: none, outlined: false)
+        #summary-de
+      ]
+    }
+
+    // =========================================================================
+    // 6. MAIN BODY + REFERENCES + APPENDIX
+    // =========================================================================
     if print-mode { pagebreak(to: "odd") }
-    page(
-      header: {
-        set text(font: font-serif, size: 9pt, style: "italic", fill: color-muted)
-        [Zusammenfassung der Habilitationsschrift #h(1fr) #author]
-      },
-      footer: {
-        set text(font: font-serif, size: 8.5pt, style: "italic", fill: color-muted)
-        [TU Dresden, Fakultät Umweltwissenschaften, Institut für Kartographie, 2025]
-      },
-    )[
-      #set text(lang: "de")
-      #set par(first-line-indent: (amount: 0.55cm, all: false))
-      #heading(level: 1, numbering: none, outlined: true)[Zusammenfassung (Deutsch)]
-      #set heading(numbering: none, outlined: false)
-      #summary-de
-    ]
-  }
-
-  // =========================================================================
-  // 5. TABLE OF CONTENTS
-  // =========================================================================
-  if print-mode { pagebreak(to: "odd") }
-  in-body.update(true)
-  outline(
-    title: [Contents],
-    indent: auto,
-    depth: 2,
-  )
-  pagebreak()
-
-  // =========================================================================
-  // 6. MAIN BODY + REFERENCES + APPENDIX
-  // =========================================================================
-  body
+    in-body.update(true)
+    body
 }
 
 // Helper for Appendix paper placeholder pages
