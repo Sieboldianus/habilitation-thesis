@@ -16,7 +16,7 @@ To operationalize this integration, I engage with the concept of a planning info
 Navigating this cycle with opportunistic data is complex because digital signals are not pure reflections of personal values or social intent. They are mediated by cognitive technology @dror2013, algorithms, and platform mechanics. To address this complexity, my research journey is guided by the Social-Ecological-Technological Systems (SETS) model @mcphearson2022.
 
 #figure(
-  image("../assets/fig2_sets.pdf", width: 92%, alt: "Diagram of the Social-Ecological-Technological Systems (SETS) model shown temporally as interacting gears on the left and spatially as three stacked layers (Technological, Social, Ecological) producing observed data on the right."),
+  image("../assets/fig2_sets.svg", width: 92%, alt: "Diagram of the Social-Ecological-Technological Systems (SETS) model shown temporally as interacting gears on the left and spatially as three stacked layers (Technological, Social, Ecological) producing observed data on the right."),
   caption: [The SETS model as an analytical lens. This framework disentangles the coupled influences of social (human), ecological (environmental), and technological (platform) systems on opportunistic data. It serves as the critical filter for interpreting digital traces across time and space, distinguishing genuine social signals from technological artifacts. (Source: Author, adapted from #bare(<dunkel2024change>)).],
 ) <fig-sets>
 
