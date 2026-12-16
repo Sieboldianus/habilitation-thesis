@@ -22,7 +22,7 @@ Die Analyse von online gesammelten geosozialen Daten ist komplex, da die dem Ana
 
 - Das Ökologische (E): Die physische Umwelt als Stimulus.
 
-- Das Soziale (S): Die menschliche Wahrnehmung, subjektive Werte und Normen (etc.).
+- Das Soziale (S): Die menschliche Wahrnehmung, subjektive Werte und \ Normen (etc.).
 
 - Das Technologische (T): Die digitalen _Interfaces_, Algorithmen und Schnittstellen, die als Filter und Modifikator wirken.
 

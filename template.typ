@@ -210,7 +210,7 @@
     #set text(font: font-sans, size: 9pt, fill: luma(40))
     #v(1fr)
     #strong[Geovisualizing Collective Perception: \ Integrating Opportunistic Data into the Planning Information Cycle] \
-    Cumulative Habilitation Thesis (#emph[Habilitationsschrift]), Fakultät Umweltwissenschaften, \ Technische Universität Dresden.
+    Cumulative Habilitation Thesis (#emph[Habilitationsschrift]), \ Fakultät Umweltwissenschaften, Technische Universität Dresden.
 
     #v(0.8em)
     #grid(
