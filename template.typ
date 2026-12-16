@@ -235,6 +235,10 @@
 
     #v(0.4em)
     The Typst typesetting templates, scripts, and CI/CD pipeline in the source repository are licensed separately under the MIT License.
+
+    #v(0.8em)
+        #strong[Typesetting & AI Disclosure] \
+        This archival edition was typeset in Typst via an automated CI/CD pipeline (source code publicly available in the repository above). Generative AI tools were used strictly as technical assistance for language proofreading, typo correction, bibliography migration, and Typst/CI pipeline development. All scientific content, conceptual frameworks, analyses, and conclusions were conceived and authored independently by the author, who assumes full responsibility for the work.
   ]
 
   // =========================================================================
