@@ -93,7 +93,26 @@
     spacing: 0.75em,
     first-line-indent: (amount: 0.55cm, all: false),
   )
-
+  
+  set heading(numbering: "1.1")
+    show heading: set text(font: font-sans, fill: black)
+  
+    show link: it => {
+      if type(it.dest) == str {
+        text(fill: color-link)[#it]
+      } else {
+        it
+      }
+    }
+  
+    set figure(gap: 0.8em)
+    set footnote.entry(
+      separator: line(length: 30%, stroke: 0.4pt + color-muted),
+      gap: 0.4em,
+    )
+    set list(indent: 0.5cm, body-indent: 0.4cm, spacing: 0.45em)
+    set enum(indent: 0.5cm, body-indent: 0.4cm, spacing: 0.45em)
+    
   // Mehr Luft um Überschriften, Listen & Abbildungen
   show heading.where(level: 1): it => {
     v(1.6em, weak: true)
@@ -266,6 +285,7 @@
       #set text(lang: "de")
       #set par(first-line-indent: (amount: 0.55cm, all: false))
       #heading(level: 1, numbering: none, outlined: true)[Zusammenfassung (Deutsch)]
+      #set heading(numbering: none, outlined: false)
       #summary-de
     ]
   }
