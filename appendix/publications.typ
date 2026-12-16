@@ -86,7 +86,7 @@ This cumulative habilitation is based on the following seven peer-reviewed publi
   license: "Open Access (CC BY 4.0)",
   data-links: (
     (label: "Supplementary Materials (OPARA-572): https://doi.org/10.25532/OPARA-572", url: "https://doi.org/10.25532/OPARA-572"),
-    (label: "Processing Workflows: https://code.ad.ioer.info/wip/temporal_landscapes/", url: "https://code.ad.ioer.info/wip/temporal_landscapes/"),
+    (label: "Processing Workflows: https://code.ad.ioer.info/temporal_landscapes/", url: "https://code.ad.ioer.info/temporal_landscapes/"),
   ),
 )
 
